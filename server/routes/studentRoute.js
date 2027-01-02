@@ -46,4 +46,33 @@ routes.delete('/delete/:id',async(req,res)=>{
             return res.json({msg:"something went wrong"})
         }
 })
+
+
+routes.get('/user/:id',async(req,res)=>{
+    try{
+        const user=await Student.findById(req.params.id).lean();
+        return res.json({msg:"data fetched",data:user})
+
+    }catch(er){
+        console.log(er);
+        return res.json({msg:"server error"});
+    }
+})
+
+
+routes.patch('/update/:id',async(req,res)=>{
+    try{
+        const {name,email,mobile}=req.body;
+        const user=await Student.findByIdAndUpdate(req.params.id,{
+            name:name,
+            email:email,
+            mobile:mobile
+        });
+        return res.json({msg:"data updated scuccessfully"})
+
+    }catch(er){
+        console.log(er);
+        return res.json({msg:"server error"});
+    }
+})
 module.exports=routes
